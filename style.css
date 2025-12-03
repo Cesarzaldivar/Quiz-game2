@@ -1,0 +1,29 @@
+body {
+  /* Gradiente diagonal de arriba a la izquierda hacia la derecha */
+  background: linear-gradient(to right top, #000000, #1C1C1C, #0A3D62, #3C6382);
+  min-height: 100vh;
+  margin: 0;
+  color: #FFFFFF; /* texto blanco para contraste */
+}
+
+.buttons {
+    transition: transform 0.3s ease;
+}
+
+.buttons .btn-success:hover {
+    background-color: white;
+    color: #198754;
+}
+
+.buttons .btn-success:active {
+    transform: scale(1.2);
+}
+
+.buttons .btn-warning:hover {
+    background-color: black;
+    color: #ffc107;
+}
+
+.buttons .btn-warning:active {
+    transform: scale(1.2);
+}

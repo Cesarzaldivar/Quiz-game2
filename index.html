@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="tiempoFin()">
+    <div class="text-center">
+        <h1>Responde las 5 preguntas</h1>
+        <p>Tienes 30 segundos</p>
+        <h3 id="contador">00</h3>
+    </div>
+    <div class="text-center">
+        <label for="" class="fs-3">Nombre:</label>
+        <input id="pregunta1" type="text" class="p-2 fs-3 mt-3"><br>
+        <label for="" class="fs-3">Edad:</label>
+        <input id="pregunta2" type="text" class="p-2 fs-3 mt-3"><br>
+        <label for="" class="fs-3">Nacionalidad:</label>
+        <input id="pregunta3" type="text" class="p-2 fs-3 mt-3"><br>
+        <label for="" class="fs-3">¿Tienes hermanos?:</label>
+        <input id="pregunta4" type="text" class="p-2 fs-3 mt-3"><br>
+        <label for="" class="fs-3">Color favorito:</label>
+        <input id="pregunta5" type="text" class="p-2 fs-3 mt-3"><br>
+        <audio id="gameOver" src="audio/Mario Death - Sound Effect (HD).MP3"></audio>
+    </div>
+    <div class="buttons text-center mt-3">
+        <button onclick="listo()" class="btn btn-success btn-lg fs-3 me-3">Listo!</button>
+        <button onclick="reiniciar()" class="btn btn-warning btn-lg fs-3">Reiniciar</button>
+    </div>
+
+    <script>
+        let tiempo;
+        let intervalo;
+
+        function tiempoFin(){
+            let contador = document.getElementById('contador').textContent = 30;
+            tiempo = setTimeout(cuentaFinal, 1000 * 30);
+            intervalo = setInterval(segundero, 1000);
+        }
+
+        function segundero(){
+            let tiempo = document.getElementById('contador').textContent;
+            document.getElementById('contador').textContent = tiempo -1;
+        }
+
+        function cuentaFinal(){
+            clearInterval(intervalo);
+            document.getElementById('contador').textContent = 0;
+            document.getElementById('gameOver').play();
+            alert('!se acabó el tiempo¡');
+        }
+
+        function listo(){
+            clearTimeout(tiempo);
+            clearInterval(intervalo);
+            let fecha = new Date();
+            fecha.toDateString('es-MX');
+            let pregunta1 = document.getElementById('pregunta1').value;
+            let pregunta2 = document.getElementById('pregunta2').value;
+            let pregunta3 = document.getElementById('pregunta3').value;
+            let pregunta4 = document.getElementById('pregunta4').value;
+            let pregunta5 = document.getElementById('pregunta5').value;
+
+            alert(`${fecha}\nNombre: ${pregunta1}\nEdad: ${pregunta2}\nNacionalidad: ${pregunta3}
+Hermanos: ${pregunta4}\nColor: ${pregunta5}`);
+        }
+
+        function reiniciar(){
+            location.reload();
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+    crossorigin="anonymous"></script>
+</body>
+</html>
